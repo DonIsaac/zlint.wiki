@@ -72,11 +72,8 @@ const Group: FC<GroupProps> = ({ name, ents }) => {
     );
 };
 
-const Line: FC<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>> = ({ children, ...props }) => (
-    <big {...props}>
-        <strong>{children}</strong>
-    </big>
-);
+const Line = props => <h3 {...props} />;
+
 const File: FC<{ ent: Dirent }> = ({ ent }) => (
     <Line>
         <a href={filenameToUrl(ent.name)}>{filenameToTitle(ent.name)}</a>
