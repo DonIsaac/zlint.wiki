@@ -1,6 +1,7 @@
 {
   "scripts": {
     "sidebar": "./bin/sidebar.tsx",
+    "fmt": "prettier --write **/*.{tsx,md} *.md",
     "lint": "bunx oxlint",
     "lint:fix": "bunx oxlint --fix"
   },

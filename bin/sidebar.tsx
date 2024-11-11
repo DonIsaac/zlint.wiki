@@ -74,10 +74,14 @@ const Group: FC<GroupProps> = ({ name, ents }) => {
     );
 };
 
-const File: FC<{ ent: Dirent }> = ({ ent }) => <a href={filenameToUrl(ent.name)}>{filenameToTitle(ent.name)}</a>;
+const File: FC<{ ent: Dirent }> = ({ ent }) => (
+    <h2>
+        <a href={filenameToUrl(ent.name)}>{filenameToTitle(ent.name)}</a>
+    </h2>
+);
 const Dir: FC<{ ent: Dirent }> = ({ ent }) => (
     <>
-        <span>{filenameToTitle(ent.name)}</span>
+        <h2>{filenameToTitle(ent.name)}</h2>
         <Group
             name={ent.name}
             ents={fs.readdirSync(path.join(ent.parentPath, ent.name), {
