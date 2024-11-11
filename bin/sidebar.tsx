@@ -88,16 +88,17 @@ const File: FC<{ ent: Dirent }> = ({ ent }) => (
     </Line>
 );
 const Dir: FC<{ ent: Dirent; index?: string }> = ({ ent, index }) => {
-    const title = filenameToTitle(ent.name);
+    const title = uppercaseAll(filenameToTitle(ent.name));
+
+    let ents = fs.readdirSync(path.join(ent.parentPath, ent.name), {
+        withFileTypes: true,
+    });
+    if (index) ents = ents.filter(e => e.name !== index);
+
     return (
         <>
             <Line>{index ? <a href={filenameToUrl(index)}>{title}</a> : title}</Line>
-            <Group
-                name={ent.name}
-                ents={fs.readdirSync(path.join(ent.parentPath, ent.name), {
-                    withFileTypes: true,
-                })}
-            />
+            <Group name={ent.name} ents={ents} />
         </>
     );
 };
@@ -118,6 +119,11 @@ const topLevelEntries = async (): Promise<Dirent[]> => {
 const noMd = (name: string): string => name.replace(/\.md$/, '');
 const filenameToTitle = (filename: string) => noMd(filename).replaceAll('-', ' ');
 const filenameToUrl = (filename: string) => encodeURI(noMd(filename));
+const uppercaseAll = (s: string) =>
+    s
+        .split(' ')
+        .map(w => w[0].toUpperCase() + w.slice(1))
+        .join(' ');
 
 if (require.main === module) {
     main().catch(e => (console.error(e), process.exit(1)));
