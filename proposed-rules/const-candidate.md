@@ -1,5 +1,5 @@
 # Proposed Rule: `const-candidate`
-- suggested by: @DonIsaac
+- suggested by: [@DonIsaac](https://github.com/DonIsaac)
 - category: suspicious
 - enabled by default: yes
 
