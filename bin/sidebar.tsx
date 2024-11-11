@@ -66,7 +66,7 @@ const Group: FC<GroupProps> = ({ name, ents }) => {
     }
 
     return (
-        <ul className="m-0 p-0 list-style-none">
+        <ul style={{ listStyle: 'none' }}>
             {sorted.map(ent => (
                 <li key={ent.name}>{ent.isFile() ? <File ent={ent} /> : <Dir ent={ent} />}</li>
             ))}
