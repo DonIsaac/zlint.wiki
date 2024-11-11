@@ -2,16 +2,16 @@
   <h1>Documentation</h1>
   <ul style="list-style: none">
     <li>
-      <h2><a href="Home">Home</a></h2>
+      <strong><a href="Home">Home</a></strong>
     </li>
     <li>
-      <h2><a href="Rule-Proposals">Rule Proposals</a></h2>
+      <strong><a href="Rule-Proposals">Rule Proposals</a></strong>
     </li>
     <li>
-      <h2>proposed rules</h2>
+      <strong>proposed rules</strong>
       <ul style="list-style: none">
         <li>
-          <h2><a href="const-candidate">const candidate</a></h2>
+          <strong><a href="const-candidate">const candidate</a></strong>
         </li>
       </ul>
     </li>
