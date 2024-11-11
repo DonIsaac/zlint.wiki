@@ -5,7 +5,6 @@ import ReactDOM from 'react-dom/server';
 import type { FC } from 'react';
 import fs, { type Dirent } from 'fs';
 import path from 'path';
-import prettier from 'prettier';
 import assert from 'assert';
 import sidebarMeta from './meta.json' assert { type: 'json' };
 
@@ -24,8 +23,7 @@ async function main() {
     const ents = await topLevelEntries();
     // console.log(ents)
 
-    let nav = ReactDOM.renderToStaticMarkup(<Sidebar title={constants.title} ents={ents} />);
-    nav = await prettier.format(nav, { parser: 'html', printWidth: 120 });
+    const nav = ReactDOM.renderToStaticMarkup(<Sidebar title={constants.title} ents={ents} />);
     Bun.write(Bun.file(constants.filename), nav);
 }
 
@@ -74,14 +72,19 @@ const Group: FC<GroupProps> = ({ name, ents }) => {
     );
 };
 
+const Line: FC<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>> = ({ children, ...props }) => (
+    <big {...props}>
+        <strong>{children}</strong>
+    </big>
+);
 const File: FC<{ ent: Dirent }> = ({ ent }) => (
-    <strong>
+    <Line>
         <a href={filenameToUrl(ent.name)}>{filenameToTitle(ent.name)}</a>
-    </strong>
+    </Line>
 );
 const Dir: FC<{ ent: Dirent }> = ({ ent }) => (
     <>
-        <strong>{filenameToTitle(ent.name)}</strong>
+        <Line>{filenameToTitle(ent.name)}</Line>
         <Group
             name={ent.name}
             ents={fs.readdirSync(path.join(ent.parentPath, ent.name), {
