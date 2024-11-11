@@ -6,6 +6,7 @@ import type { FC } from 'react';
 import fs, { type Dirent } from 'fs';
 import path from 'path';
 import assert from 'assert';
+import prettier from 'prettier';
 import sidebarMeta from './meta.json' assert { type: 'json' };
 
 const constants = {
@@ -23,7 +24,8 @@ async function main() {
     const ents = await topLevelEntries();
     // console.log(ents)
 
-    const nav = ReactDOM.renderToStaticMarkup(<Sidebar title={constants.title} ents={ents} />);
+    let nav = ReactDOM.renderToStaticMarkup(<Sidebar title={constants.title} ents={ents} />);
+    nav = await prettier.format(nav, { parser: 'html', printWidth: 120 });
     Bun.write(Bun.file(constants.filename), nav);
 }
 
@@ -39,8 +41,12 @@ type GroupProps = {
     name: string;
     ents: Dirent[];
 };
+type Meta = Partial<{
+    order: string[];
+    index: string;
+}>;
 const Group: FC<GroupProps> = ({ name, ents }) => {
-    const order: string[] | undefined = sidebarMeta[name]?.order;
+    const { order } = (sidebarMeta[name] ?? {}) as Meta;
     assert(order == null || Array.isArray(order));
 
     /*
@@ -64,9 +70,11 @@ const Group: FC<GroupProps> = ({ name, ents }) => {
     }
 
     return (
-        <ul style={{ listStyle: 'none' }}>
+        <ul>
             {sorted.map(ent => (
-                <li key={ent.name}>{ent.isFile() ? <File ent={ent} /> : <Dir ent={ent} />}</li>
+                <li key={ent.name}>
+                    {ent.isFile() ? <File ent={ent} /> : <Dir index={sidebarMeta[ent.name]?.index} ent={ent} />}
+                </li>
             ))}
         </ul>
     );
@@ -79,17 +87,20 @@ const File: FC<{ ent: Dirent }> = ({ ent }) => (
         <a href={filenameToUrl(ent.name)}>{filenameToTitle(ent.name)}</a>
     </Line>
 );
-const Dir: FC<{ ent: Dirent }> = ({ ent }) => (
-    <>
-        <Line>{filenameToTitle(ent.name)}</Line>
-        <Group
-            name={ent.name}
-            ents={fs.readdirSync(path.join(ent.parentPath, ent.name), {
-                withFileTypes: true,
-            })}
-        />
-    </>
-);
+const Dir: FC<{ ent: Dirent; index?: string }> = ({ ent, index }) => {
+    const title = filenameToTitle(ent.name);
+    return (
+        <>
+            <Line>{index ? <a href={filenameToUrl(index)}>{title}</a> : title}</Line>
+            <Group
+                name={ent.name}
+                ents={fs.readdirSync(path.join(ent.parentPath, ent.name), {
+                    withFileTypes: true,
+                })}
+            />
+        </>
+    );
+};
 
 const topLevelEntries = async (): Promise<Dirent[]> => {
     type Filter = (ent: Dirent) => boolean;

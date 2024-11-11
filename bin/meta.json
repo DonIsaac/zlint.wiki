@@ -1,5 +1,8 @@
 {
     "$root": {
         "order": ["Home"]
+    },
+    "proposed-rules": {
+        "index": "Rule-Proposals.md"
     }
 }
