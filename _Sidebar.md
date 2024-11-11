@@ -6,8 +6,9 @@
     <li>
       <span>proposed rules</span>
       <ul>
-        <li><a href="Rule-Proposals:-%60const%E2%80%90candidate%60">Rule Proposals: `const‐candidate`</a></li>
+        <li><a href="const-candidate">const candidate</a></li>
       </ul>
     </li>
+    <li><a href="_Sidebar">_Sidebar</a></li>
   </ul>
 </nav>
