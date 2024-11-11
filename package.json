@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "sidebar": "bun run bin/sidebar.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.1.13",
+    "@types/node": "^22.9.0"
+  }
+}
