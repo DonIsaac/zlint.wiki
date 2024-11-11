@@ -9,13 +9,19 @@ import prettier from 'prettier';
 import assert from 'assert';
 import sidebarMeta from './meta.json' assert { type: 'json' };
 
+const constants = {
+    /** Filename where generated sidebar is written to */
+    filename: '_Sidebar.md',
+    title: 'Documentation',
+}
+
 async function main() {
     const ents = await topLevelEntries();
     // console.log(ents)
 
-    let nav = ReactDOM.renderToStaticMarkup(<Sidebar title="Documentation" ents={ents} />);
+    let nav = ReactDOM.renderToStaticMarkup(<Sidebar title={constants.title} ents={ents} />);
     nav = await prettier.format(nav, { parser: 'html', printWidth: 120 });
-    Bun.write(Bun.file('_Sidebar.html'), nav);
+    Bun.write(Bun.file(constants.filename), nav);
 }
 
 const Sidebar: FC<{ title: string; ents: Dirent[] }> = ({ title, ents }) => (
