@@ -13,7 +13,12 @@ const constants = {
     /** Filename where generated sidebar is written to */
     filename: '_Sidebar.md',
     title: 'Documentation',
-}
+    /** ignored top-level directories. No nav groups are generated for these. */
+    ignoredDirs: new Set(['node_modules', 'bin']),
+    /** ignored top-level files. No pages are generated for these. */
+    ignoredFiles: new Set<string>(),
+};
+constants.ignoredFiles.add(constants.filename);
 
 async function main() {
     const ents = await topLevelEntries();
@@ -26,7 +31,7 @@ async function main() {
 
 const Sidebar: FC<{ title: string; ents: Dirent[] }> = ({ title, ents }) => (
     <nav className="sidebar-navigation">
-        <strong>{title}</strong>
+        <h1>{title}</h1>
         <Group name="$root" ents={ents} />
     </nav>
 );
@@ -84,10 +89,11 @@ const Dir: FC<{ ent: Dirent }> = ({ ent }) => (
 
 const topLevelEntries = async (): Promise<Dirent[]> => {
     type Filter = (ent: Dirent) => boolean;
-    const IGNORED_DIRS = new Set(['node_modules', 'bin']);
 
-    const isWantedFile: Filter = ent => ent.isFile() && ent.name.endsWith('.md');
-    const isWantedDir: Filter = ent => ent.isDirectory() && !ent.name.startsWith('.') && !IGNORED_DIRS.has(ent.name);
+    const isWantedFile: Filter = ent =>
+        ent.isFile() && ent.name.endsWith('.md') && !constants.ignoredFiles.has(ent.name);
+    const isWantedDir: Filter = ent =>
+        ent.isDirectory() && !ent.name.startsWith('.') && !constants.ignoredDirs.has(ent.name);
 
     return (await fs.promises.readdir(process.cwd(), { withFileTypes: true })).filter(
         ent => isWantedDir(ent) || isWantedFile(ent)
