@@ -4,7 +4,7 @@
 > first
 
 This guide will walk you through creating a new lint rule. For the sake of
-example, we'll be creating `no-undefined`.
+example, we'll be creating [`no-undefined`](https://github.com/DonIsaac/zlint/blob/main/src/linter/rules/no_undefined.zig).
 
 ## Generating Boilerplate
 
@@ -51,7 +51,7 @@ worse than the other: just more or less useful for your specific rule.
 -   `runOnNode` is called for every node in the AST.
 -   `runOnSymbol` is called for every symbol in the symbol table.
 
-Pick the most convienent method for your rule and delete the other(s). Since
+Pick the most convenient method for your rule and delete the other(s). Since
 `NoUndefined` looks for identifiers named `undefined`, we'll use `runOnNode`.
 
 ## Linting - Using the AST
