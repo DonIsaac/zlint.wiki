@@ -1,7 +1,8 @@
 # Proposed Rule: `const-candidate`
-- suggested by: [@DonIsaac](https://github.com/DonIsaac)
-- category: suspicious
-- enabled by default: yes
+
+-   suggested by: [@DonIsaac](https://github.com/DonIsaac)
+-   category: suspicious
+-   enabled by default: yes
 
 ## Summary
 
